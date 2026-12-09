@@ -74,3 +74,63 @@ def test_kinetics_approach_equilibrium_from_below():
     ca_fast = fast["series"][-1]["totals_mg_l"]["Ca"]
     ca_slow = slow["series"][-1]["totals_mg_l"]["Ca"]
     assert ca_fast < ca_slow <= eq * 1.001
+
+
+def _column(mode_kin: bool, charge: float):
+    return simulate({"mode": "column",
+                     "water": {"pH": 5.6, "temperature_c": 25, "elements_mg_l": {}, "initial_log_pco2": charge},
+                     "bed": {"volume_l": 5, "porosity": 0.4, "layers": [{"material": "calcite", "fraction": 1.0}]},
+                     "flow_l_h": 0.5 if mode_kin else 2.0, "hours": 30.0, "cells": 5, "co2": {"mode": "closed"},
+                     "kinetics": {"enabled": mode_kin, "grain_diameter_mm": 0.3 if mode_kin else None}}, isolated=False)
+
+
+@pytest.mark.parametrize("kin", [False, True])
+def test_closed_column_steady_state_equals_closed_batch(kin):
+    """Regressao: agua pre-carregada com CO2 que passa por leito FECHADO nao pode ganhar CO2 de uma fonte oculta.
+    Cada parcela de agua e um sistema fechado: o Ca de saida deve ser o do lote fechado (calcita em excesso)."""
+    charge = -2.0
+    batch = simulate({"mode": "equilibrium",
+                      "water": {"pH": 5.6, "temperature_c": 25, "elements_mg_l": {}, "initial_log_pco2": charge},
+                      "phases": [{"name": "Calcite", "moles": 10.0}], "co2": {"mode": "closed"}}, isolated=False)
+    col = _column(kin, charge)
+    assert col["status"] == "completed", col.get("error")
+    ca_col = col["series"][-1]["totals_mg_l"]["Ca"]
+    assert ca_col == pytest.approx(batch["final"]["totals_mg_l"]["Ca"], rel=0.02)
+
+
+def _cd_column(res_h, form="sedimentary", model="pk", q=1.0):
+    pore = 4.0
+    return simulate({"mode": "column",
+                     "water": {"pH": 5.6, "temperature_c": 25, "elements_mg_l": {}, "initial_log_pco2": -2.0},
+                     "bed": {"volume_l": 10, "porosity": 0.4, "layers": [{"material": "calcite", "fraction": 0.3}, {"material": "dolomite", "fraction": 0.3}, {"material": "quartz", "fraction": 0.4}]},
+                     "flow_l_h": pore / res_h, "hours": 3.5 * res_h, "cells": 5, "co2": {"mode": "open", "log_pco2": -2.0},
+                     "kinetics": {"enabled": True, "grain_diameter_mm": 2.0, "roughness": 1.0, "calcite_model": model,
+                                  "dolomite_form": form, "affinity_exponent": q}}, isolated=False)
+
+
+def test_dolomite_kinetics_monotonic_and_reaches_equilibrium():
+    short, long_ = _cd_column(0.05), _cd_column(24.0)
+    assert short["status"] == "completed" and long_["status"] == "completed"
+    mg_s = short["series"][-1]["totals_mg_l"]["Mg"]
+    mg_l = long_["series"][-1]["totals_mg_l"]["Mg"]
+    assert mg_s < mg_l
+    si = long_["series"][-1]["saturation_indices"]
+    assert si["Calcite"] == pytest.approx(0.0, abs=0.05) and si["Dolomite"] == pytest.approx(0.0, abs=0.1)
+
+
+def test_ordered_dolomite_not_faster_than_sedimentary():
+    seds, ords = _cd_column(0.2, "sedimentary"), _cd_column(0.2, "ordered")
+    assert ords["series"][-1]["totals_mg_l"]["Mg"] <= seds["series"][-1]["totals_mg_l"]["Mg"] + 1e-9
+
+
+def test_affinity_exponent_slows_single_mineral_approach_to_equilibrium():
+    """Mineral unico (calcita): q>1 so reduz a taxa (1-Omega<1) -> Ca de saida nao pode subir.
+    (Com dois minerais acoplados nao ha garantia monotona: a dolomita lenta deixa a calcita supersaturar.)"""
+    def run_(q):
+        return simulate({"mode": "column",
+                         "water": {"pH": 5.6, "temperature_c": 25, "elements_mg_l": {}, "initial_log_pco2": -2.0},
+                         "bed": {"volume_l": 10, "porosity": 0.4, "layers": [{"material": "calcite", "fraction": 0.6}, {"material": "quartz", "fraction": 0.4}]},
+                         "flow_l_h": 4.0 / 0.05, "hours": 0.2, "cells": 5, "co2": {"mode": "open", "log_pco2": -2.0},
+                         "kinetics": {"enabled": True, "grain_diameter_mm": 2.0, "calcite_model": "pk", "affinity_exponent": q}}, isolated=False)
+    lin, inhib = run_(1.0), run_(4.0)
+    assert inhib["series"][-1]["totals_mg_l"]["Ca"] < lin["series"][-1]["totals_mg_l"]["Ca"]

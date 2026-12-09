@@ -6,6 +6,7 @@ ATOMIC_MASS = {
     "Ca": 40.078, "Mg": 24.305, "Na": 22.98977, "K": 39.0983, "Cl": 35.45,
     "S": 32.06, "N": 14.007, "C": 12.011, "Si": 28.085, "Fe": 55.845,
     "Mn": 54.938, "Al": 26.982, "F": 18.998, "P": 30.974,
+    "N(5)": 14.007, "N(-3)": 14.007,  # nitrato-N e amonio-N explicitos
 }
 # Nome do elemento no PHREEQC (estado de oxidação explícito onde há ambiguidade).
 PHREEQC_ELEMENT = {"S": "S(6)", "N": "N(5)", "Fe": "Fe(2)"}

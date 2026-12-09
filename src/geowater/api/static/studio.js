@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-let MATS = [], LAST = null;
+let MATS = [], LAST = null, PRESETS = [];
 const DEFAULT = [["calcite", 35], ["dolomite", 25], ["quartz", 40]];
 
 async function init() {
@@ -7,6 +7,9 @@ async function init() {
   DEFAULT.forEach(([m, p]) => addLayer(m, p));
   ["bed", "por", "flow"].forEach(i => $(i).addEventListener("input", hyd));
   hyd(); sum();
+  const pr = (await (await fetch("/v1/presets")).json()).presets; PRESETS = pr;
+  pr.forEach((p, i) => $("preset").add(new Option(p._meta.title, i)));
+  $("preset").onchange = () => loadPreset(PRESETS[$("preset").value]);
   $("run").onclick = run; $("dlj").onclick = () => dl("geowater.json", JSON.stringify(LAST, null, 2), "application/json");
   $("dlc").onclick = () => dl("geowater.csv", toCsv(LAST.result), "text/csv");
 }
@@ -20,6 +23,17 @@ function addLayer(mat, pct) {
   if ($("layers").children.length === 1 || !$("addbtn")) {
     if (!$("addbtn")) { const b = document.createElement("button"); b.id = "addbtn"; b.className = "sec"; b.textContent = "+ camada"; b.onclick = () => { addLayer(MATS[0].id, 0); sum(); }; $("layers").after(b); }
   }
+}
+function loadPreset(p) {
+  if (!p) { $("presetnote").textContent = ""; return; }
+  const q = p.request; $("layers").innerHTML = ""; q.bed.layers.forEach(l => addLayer(l.material, +(l.fraction * 100).toFixed(2)));
+  $("bed").value = q.bed.volume_l; $("por").value = q.bed.porosity; $("flow").value = +q.flow_l_h.toFixed(4); $("hours").value = +q.hours.toFixed(2);
+  $("temp").value = q.water.temperature_c; $("cells").value = q.cells; $("ph").value = q.water.pH;
+  $("ca").value = (q.water.elements_mg_l || {}).Ca || 0; $("mg").value = (q.water.elements_mg_l || {}).Mg || 0; $("ipco2").value = q.water.initial_log_pco2;
+  $("co2").value = q.co2.mode; if (q.co2.log_pco2 != null) $("pco2").value = q.co2.log_pco2;
+  $("kin").value = q.kinetics.enabled ? "kin" : "eq";
+  if (q.kinetics.enabled) { $("grain").value = q.kinetics.grain_diameter_mm; $("rough").value = q.kinetics.roughness; $("cmodel").value = q.kinetics.calcite_model || "pwp"; $("dform").value = q.kinetics.dolomite_form || "sedimentary"; }
+  $("presetnote").textContent = p._meta.note; sum(); hyd();
 }
 function layers() { return [...document.querySelectorAll(".layer")].map(d => ({ material: d.children[0].value, fraction: +d.children[1].value / 100 })); }
 function sum() { const t = layers().reduce((a, l) => a + l.fraction, 0) * 100; $("sum").textContent = `Soma: ${t.toFixed(1)}% (deve ser 100%)`; $("sum").className = "sum" + (Math.abs(t - 100) > 1e-6 ? " bad" : ""); }
@@ -38,7 +52,7 @@ function request() {
     bed: { volume_l: +$("bed").value, porosity: +$("por").value, layers: layers() },
     flow_l_h: +$("flow").value, hours: +$("hours").value, cells: +$("cells").value,
     co2: open ? { mode: "open", log_pco2: +$("pco2").value } : { mode: "closed" },
-    kinetics: $("kin").value === "kin" ? { enabled: true, grain_diameter_mm: +$("grain").value, roughness: 1 } : { enabled: false },
+    kinetics: $("kin").value === "kin" ? { enabled: true, grain_diameter_mm: +$("grain").value, roughness: +$("rough").value, calcite_model: $("cmodel").value, dolomite_form: $("dform").value } : { enabled: false },
     database_id: "phreeqc.dat"
   };
 }

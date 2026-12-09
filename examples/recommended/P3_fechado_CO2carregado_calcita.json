@@ -1,0 +1,96 @@
+{
+ "_meta": {
+  "title": "P3 · fechado, CO₂ 10^-1,5 atm, 2,5 h, grão fino",
+  "note": "Variante de P1 com mais tempo de contato e grão de 0,5 mm. · aprovação na janela exploratória (Monte Carlo, n=120): 69%",
+  "uq": {
+   "pass_rate": 0.6916666666666667,
+   "Ca_p5_p50_p95": [
+    16.33,
+    27.43,
+    48.1
+   ],
+   "Mg_p5_p50_p95": [
+    6.03,
+    12.07,
+    25.39
+   ],
+   "pH_p5_p50_p95": [
+    7.5,
+    7.85,
+    8.25
+   ]
+  },
+  "stability_air": {
+   "nominal": {
+    "Ca": 24.42995267186062,
+    "Mg": 10.893071674620268,
+    "pH": 7.8908134398138925,
+    "alk": 105.7399202371068
+   },
+   "after_air": {
+    "Ca": 11.833674033566744,
+    "Mg": 10.893007674415408,
+    "pH": 8.350344065554566,
+    "alk": 74.28321888597827
+   },
+   "precip_caco3_mg_l": 31.549812198352804
+  },
+  "window": {
+   "Ca": [
+    20.0,
+    60.0
+   ],
+   "Mg": [
+    5.0,
+    20.0
+   ],
+   "pH": [
+    6.5,
+    8.5
+   ],
+   "hardness_max": 300.0
+  },
+  "status": "SIMULADO; janela é proposta exploratória do estudo, não regulatória; sem validação experimental"
+ },
+ "request": {
+  "mode": "column",
+  "water": {
+   "pH": 5.6,
+   "temperature_c": 25.0,
+   "elements_mg_l": {},
+   "initial_log_pco2": -1.5,
+   "origin": "agua idealizada em equilibrio com CO2(g); sem ions (controle)"
+  },
+  "bed": {
+   "volume_l": 10.0,
+   "porosity": 0.4,
+   "layers": [
+    {
+     "material": "calcite",
+     "fraction": 0.4125
+    },
+    {
+     "material": "dolomite",
+     "fraction": 0.1375
+    },
+    {
+     "material": "quartz",
+     "fraction": 0.45
+    }
+   ]
+  },
+  "flow_l_h": 1.6,
+  "hours": 8.75,
+  "cells": 6,
+  "co2": {
+   "mode": "closed"
+  },
+  "kinetics": {
+   "enabled": true,
+   "grain_diameter_mm": 0.5,
+   "roughness": 1.0,
+   "calcite_model": "pwp",
+   "dolomite_form": "sedimentary"
+  }
+ }
+}

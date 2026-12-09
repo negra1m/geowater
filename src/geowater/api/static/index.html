@@ -6,6 +6,8 @@
 <main>
 <section class="panel" id="form">
   <h2>Nova simulação (coluna)</h2>
+  <label>Cenário do estudo (pré-carrega as entradas)<select id="preset"><option value="">— manual —</option></select></label>
+  <p class="hyd" id="presetnote"></p>
   <h3>Camadas (fração do volume de sólidos)</h3>
   <div id="layers"></div>
   <p class="sum" id="sum"></p>
@@ -30,8 +32,11 @@
   <div class="grid">
     <label>CO₂ na reação<select id="co2"><option value="closed">fechado</option><option value="open">aberto (pCO₂ fixa)</option></select></label>
     <label>log pCO₂ (se aberto)<input id="pco2" type="number" value="-3.4" step="0.1"></label>
-    <label>Modelo<select id="kin"><option value="eq">equilíbrio (limite superior)</option><option value="kin">cinética calcita (PWP)</option></select></label>
+    <label>Modelo<select id="kin"><option value="eq">equilíbrio (limite superior)</option><option value="kin">cinética (calcita e dolomita)</option></select></label>
     <label>Diâmetro do grão (mm, cinética)<input id="grain" type="number" value="2" step="any" min="0.01"></label>
+    <label>Fator de área (real/geométrica × contato)<input id="rough" type="number" value="1" step="any" min="0.01"></label>
+    <label>Modelo da calcita<select id="cmodel"><option value="pwp">Plummer-Wigley-Parkhurst 1978</option><option value="pk">Palandri-Kharaka 2004</option></select></label>
+    <label>Dolomita<select id="dform"><option value="sedimentary">sedimentar (desordenada)</option><option value="ordered">ordenada (hidrotermal)</option></select></label>
   </div>
   <button id="run">Simular</button>
   <p class="msg" id="msg"></p>

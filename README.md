@@ -12,7 +12,7 @@ python -m venv .venv
 .venv/Scripts/python -m geowater simulate examples/calcite.json
 ```
 
-Testes: `pytest` (unit, scientific, integration).
+Testes: `pytest` (unit, scientific, integration; 39 testes).
 
 Studio local (API + interface): `python -m geowater serve` e abra http://localhost:8000.
 
@@ -40,3 +40,17 @@ Studio local (API + interface): `python -m geowater serve` e abra http://localho
 - Área superficial é geométrica (esferas); área BET real não medida.
 - Parâmetros de cinética não validados contra dado experimental.
 - Dados extraídos da tese (`datasets/rock_samples/` e `research/papers/rodrigues2023.md`) não são versionados: a licença TEDE/USP não permite redistribuição sem autorização; ver `research/literature_gaps.md`.
+
+## Estudo computacional (v0.2)
+
+Resultados, análise e hipóteses para justificar um protótipo (tudo simulado, sem dado medido):
+
+- Paper: `docs/GeoWater_Paper_v0.2.pdf` (fonte `docs/paper.html`).
+- Apresentação: `docs/apresentacao.html` (arquivo único; setas ou clique para navegar).
+- Cenários prontos no Studio (menu "Cenário do estudo"): `examples/recommended/` (P1 a P3 propostos; R1 e R2 referências da spec).
+- Experimentos reproduzíveis: `study/exp_*.py`; resultados brutos em `study/results/*.json`; figuras: `python study/figures.py`.
+- Fontes externas com página e data: `research/data_sources.md`.
+
+Principais achados: o CO₂ é o fator limitante; a configuração da spec (chuva atmosférica) reprova na janela exploratória; CO₂ de solo (10^-2,25 a 10^-1,5 atm) leva a 66 a 70% de aprovação sob incerteza ampla; o ganho precipita ao ar (armazenamento selado é requisito). A janela-alvo (Ca 20–60, Mg 5–20 mg/L, pH 6,5–8,5, dureza ≤ 300 mg/L) é proposta do estudo e depende de decisão do PO.
+
+`study/results/e8_pareto_raw_v1_rough1-10.json` é uma busca anterior com incerteza de área mais estreita (fator 1 a 10), mantida como registro; a análise usa `e8_pareto_raw.json` (fator 0,05 a 10).

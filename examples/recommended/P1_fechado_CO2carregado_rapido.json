@@ -1,0 +1,96 @@
+{
+ "_meta": {
+  "title": "P1 · leito fechado, água carregada com CO₂ 10^-1,5 atm, 0,7 h",
+  "note": "Alternativa compacta (140 L/dia por 10 L de leito). Exige fonte de CO₂ e armazenamento selado: exposta ao ar, perde ~30 mg/L como CaCO₃. · aprovação na janela exploratória (Monte Carlo, n=120): 70%",
+  "uq": {
+   "pass_rate": 0.7,
+   "Ca_p5_p50_p95": [
+    16.52,
+    27.43,
+    53.52
+   ],
+   "Mg_p5_p50_p95": [
+    6.65,
+    12.01,
+    23.99
+   ],
+   "pH_p5_p50_p95": [
+    7.51,
+    7.86,
+    8.25
+   ]
+  },
+  "stability_air": {
+   "nominal": {
+    "Ca": 24.431863613973235,
+    "Mg": 10.891788370509284,
+    "pH": 7.8907815838334745,
+    "alk": 105.73940785464308
+   },
+   "after_air": {
+    "Ca": 11.834535204976014,
+    "Mg": 10.891724372929463,
+    "pH": 8.35032699789094,
+    "alk": 74.28008494270479
+   },
+   "precip_caco3_mg_l": 31.552441540234668
+  },
+  "window": {
+   "Ca": [
+    20.0,
+    60.0
+   ],
+   "Mg": [
+    5.0,
+    20.0
+   ],
+   "pH": [
+    6.5,
+    8.5
+   ],
+   "hardness_max": 300.0
+  },
+  "status": "SIMULADO; janela é proposta exploratória do estudo, não regulatória; sem validação experimental"
+ },
+ "request": {
+  "mode": "column",
+  "water": {
+   "pH": 5.6,
+   "temperature_c": 25.0,
+   "elements_mg_l": {},
+   "initial_log_pco2": -1.5,
+   "origin": "agua idealizada em equilibrio com CO2(g); sem ions (controle)"
+  },
+  "bed": {
+   "volume_l": 10.0,
+   "porosity": 0.4,
+   "layers": [
+    {
+     "material": "calcite",
+     "fraction": 0.2125
+    },
+    {
+     "material": "dolomite",
+     "fraction": 0.6375
+    },
+    {
+     "material": "quartz",
+     "fraction": 0.15
+    }
+   ]
+  },
+  "flow_l_h": 5.714285714285714,
+  "hours": 2.4499999999999997,
+  "cells": 6,
+  "co2": {
+   "mode": "closed"
+  },
+  "kinetics": {
+   "enabled": true,
+   "grain_diameter_mm": 0.8,
+   "roughness": 1.0,
+   "calcite_model": "pwp",
+   "dolomite_form": "sedimentary"
+  }
+ }
+}

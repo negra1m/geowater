@@ -96,8 +96,8 @@ def _simulate_equilibrium(req: EquilibriumRequest, request_dict: dict) -> dict:
         if r is not None and abs(r) > BALANCE_TOL:
             warnings.append(f"balanco de massa de {k} fora da tolerancia ({r:.2e})")
             ok = False
-    if abs(initial["charge_balance_pct"]) > CHARGE_WARN_PCT:
-        warnings.append(f"agua inicial com desbalanco de carga de {initial['charge_balance_pct']:.1f}% "
+    if abs(final["charge_balance_pct"]) > CHARGE_WARN_PCT:
+        warnings.append(f"agua final com desbalanco de carga de {final['charge_balance_pct']:.1f}% "
                         "(composicao incompleta; ions nao informados nao foram estimados)")
     return {"mode": "equilibrium", "status": "completed" if ok else "completed_with_issues",
             "initial": initial, "final": final, "selected": _select(final, req.outputs),
@@ -169,8 +169,11 @@ def _simulate_column(req: ColumnRequest, request_dict: dict) -> dict:
         warnings.append("modo de EQUILIBRIO: resultado e um limite superior termodinamico (tempo de contato "
                         "nao limita a dissolucao). Ative a cinetica para efeito do tempo de residencia (H02).")
     else:
-        warnings.append(f"cinetica de calcita PWP com area GEOMETRICA (esferas de {req.kinetics.grain_diameter_mm} mm, "
-                        f"rugosidade {req.kinetics.roughness}); area real (BET) nao medida; sem valor de area medido o resultado e especulativo.")
+        k = req.kinetics
+        warnings.append(f"cinetica: calcita pelo modelo {'Plummer-Wigley-Parkhurst 1978' if k.calcite_model == 'pwp' else 'Palandri-Kharaka 2004'}; "
+                        f"dolomita (se presente) por Palandri-Kharaka 2004, forma {k.dolomite_form}, sem precipitacao; "
+                        f"area GEOMETRICA (esferas de {k.grain_diameter_mm} mm, rugosidade {k.roughness}); area real (BET) nao medida: "
+                        "resultado e dependente de premissa, nao de medicao.")
     inert = [l.material for l in req.bed.layers if not g["solids"][l.material]["material"]["reactive_default"]]
     if inert:
         warnings.append("materiais tratados como inertes por premissa (nao medida): " + ", ".join(inert))

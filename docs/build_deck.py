@@ -1,0 +1,43 @@
+"""Gera docs/apresentacao.html (arquivo unico, imagens embutidas). Uso: python docs/build_deck.py"""
+import base64
+from pathlib import Path
+
+D = Path(__file__).parent
+
+
+def img(name, style=""):
+    b = base64.b64encode((D / "figures" / name).read_bytes()).decode()
+    return f'<img src="data:image/png;base64,{b}" style="{style}">'
+
+
+S = []
+def slide(html, cls=""):
+    S.append(f'<section class="{cls}">{html}</section>')
+
+slide('<p class="k">GeoWater · estudo computacional v0.2 · 9 dez 2026</p><h1>Como a natureza mineraliza a chuva, e o que um protótipo precisa provar</h1><p class="sub">Tudo aqui é <b>simulado</b> (PHREEQC). Nenhum dado de bancada. Nada afirma potabilidade.</p>', "title")
+slide('<h2>A pergunta</h2><ul><li>Água de chuva é quase pura. A natureza a mineraliza ao percolar solo e rocha carbonática, com <b>CO₂ de solo</b> 10 a 100× maior que o do ar.</li><li>Uma matriz de calcita e dolomita, com química e hidráulica controladas, produz um perfil previsível?</li><li>Janela exploratória (proposta do estudo, não regulatória): <b>Ca 20–60 · Mg 5–20 mg/L · pH 6,5–8,5 · dureza ≤ 300 mg/L CaCO₃</b>.</li></ul><p class="note">Decisão do PO: confirmar ou trocar a janela. Os gráficos mostram valores absolutos.</p>')
+slide('<h2>Base científica: o que existe e o que falta</h2><ul><li>Tese Rodrigues 2023 (ESALQ): pó de rocha máfica em pilha. <b>Não tem química de água efluente</b>, nem área específica, nem cinética. Serve só para hidráulica.</li><li>Irecê 2022 (UFBA): único caso com química de solução de rocha carbonática. Reproduzível só em especiação e índices de saturação.</li><li>Cinética: Palandri &amp; Kharaka 2004 (USGS), lido na fonte. Dados de chuva: 3 composições brasileiras (Araraquara, Niterói, Balbina).</li></ul><p class="note">Dados da tese não são redistribuídos (licença TEDE/USP). Autorização da autora pendente.</p>')
+slide('<h2>Motor e verificação</h2><ul><li>PHREEQC com banco fixado por hash; entrada validada; balanço de massa Ca/Mg/C fechado (&lt; 10⁻⁶).</li><li>Calcita–CO₂ contra um solver independente (scipy): pH até 0,001, Ca −0,4 a −0,8%.</li><li><b>Erros achados pelo próprio estudo</b> e corrigidos: CO₂ oculto na coluna fechada; corte numérico que deixou as referências com cara de boas (92% → 6%); densidade da água.</li><li>39 testes passam.</li></ul>')
+slide('<h2>1 · O teto de cálcio é fixado pelo CO₂</h2>' + img("fig1_pco2_ladder.png", "width:92%") + '<p class="note">Atmosfera (10<sup>-3,4</sup> atm): Ca 21 mg/L. Ar de solo (10<sup>-2,5</sup> a 10<sup>-1,5</sup>): 44 a 100 mg/L. Calcita é menos solúvel a quente (29,7 mg/L a 5 °C, 16,8 a 40 °C).</p>')
+slide('<h2>2 · Sem reposição de CO₂ a chuva não mineraliza</h2>' + img("fig2_closed_open.png", "width:56%") + '<p class="note">Leito fechado com água em equilíbrio atmosférico: <b>pH 9,8 e Ca 5 mg/L</b>. Carregada a 10<sup>-1,5</sup> atm: Ca 41 mg/L, pH 7,7.</p>')
+slide('<h2>3 · A configuração da spec reprova</h2><table><tr><th></th><th>CO₂</th><th>Ca (mg/L)</th><th>Mg (mg/L)</th><th>pH</th><th>Passa a janela</th></tr><tr><td>R1 · 35/25/40, 2 mm, 4 h</td><td>fechado, chuva atm.</td><td>3,9</td><td>1,6</td><td>10,0</td><td class="bad">0%</td></tr><tr><td>R2 · mesma, aberta ao ar</td><td>atmosfera</td><td>16,6</td><td>6,8</td><td>8,3</td><td class="bad">6%</td></tr></table><p class="note">Medianas de 120 amostras com incerteza ampla (área efetiva 0,05–10×, grão ±2×, 10–30 °C, 2 modelos cinéticos, 2 formas de dolomita, 4 chuvas).</p>')
+slide('<h2>4 · Com CO₂ de solo, a janela é atingível</h2>' + img("fig7_uq.png", "width:88%") + '<p class="note">P1 fechado carga 10<sup>-1,5</sup>: <b>70%</b> · P2 aberto 10<sup>-2,25</sup> (análogo de solo): <b>66%</b> · P3: <b>69%</b>. Busca inversa: 24 de 200 projetos passam em todo o conjunto de incerteza.</p>')
+slide('<h2>5 · O que manda no resultado</h2><ul><li><b>CO₂ de carga</b>: Spearman 0,71 a 0,87 sobre o Ca de saída.</li><li>Temperatura: −0,3 a −0,41. Fator de área: −0,2 a −0,33 (efeito via Mg da dolomita).</li><li><b>Diâmetro do grão: praticamente nada</b> (|ρ| ≤ 0,15). A composição da chuva muda o Ca em &lt; 1%.</li><li>Razão calcita/dolomita quase irrelevante no equilíbrio; cinética só pesa com contato curto ou grão ≥ 5 mm com área efetiva baixa.</li></ul><p class="note">Implicação: o controle do CO₂ importa mais que a engenharia do grão.</p>')
+slide('<h2>6 · O ganho é metaestável: precisa de armazenamento selado</h2>' + img("fig3_degassing.png", "width:56%") + '<p class="note">Exposto ao ar, o efluente de P1/P3 precipita 32 mg/L como CaCO₃ (Ca 24 → 12) e o de P2, 73 mg/L (Ca 38 → 8,5). Risco de incrustação e de variação do produto.</p>')
+slide('<h2>Hipóteses refutáveis para o protótipo</h2><table class="sm"><tr><th>#</th><th>Previsão simulada</th><th>Falsifica se</th></tr><tr><td>HP1</td><td>Fechado, chuva atm.: pH &gt; 9,5, Ca &lt; 5</td><td>pH ≤ 9 ou Ca &gt; 10</td></tr><tr><td>HP2</td><td>Aberto ao ar, ≥ 2 h: Ca 13–24, Mg 2–12, pH 8,1–8,4</td><td>Ca fora de 8–30 ou pH fora de 7,8–8,8</td></tr><tr><td>HP3</td><td>CO₂ 10<sup>-2,25</sup>, 3 h, 1,5 mm: Ca 32–55, Mg 11–30, pH 7,4–7,7</td><td>Ca &lt; 25 ou &gt; 65</td></tr><tr><td>HP4</td><td>Efluente de HP3 ao ar perde ≥ 50% do Ca</td><td>Mantém &gt; 70%</td></tr><tr><td>HP5</td><td>≥ 90% do equilíbrio em ≤ 2 h (grão ≤ 2 mm)</td><td>&gt; 6 h</td></tr><tr><td>HP6</td><td>Teto de Ca cai de 21 para 17 mg/L (25 → 40 °C)</td><td>variação &lt; 10%</td></tr></table>')
+slide('<h2>Por que construir o protótipo</h2><ul><li>A incerteza do simulador se concentra em 4 coisas que só a bancada mede: <b>área efetiva e contato</b>, <b>cinética perto do equilíbrio</b>, <b>dolomita real</b> e <b>precipitação ao ar</b>.</li><li>HP1 e HP2 (só água, calcita e dolomita caracterizadas, leito fechado e aberto) testam o mecanismo central com o experimento mais barato. Se falharem, o modelo de carbono está errado: resultado igualmente útil.</li><li>Escopo mínimo (spec, grupos A, B, C, E): coluna de 2–5 L, réplicas n ≥ 3, ordem randomizada, 3 pressões de CO₂, Ca/Mg por laboratório com incerteza, sem consumo da água.</li></ul>')
+slide('<h2>Limites e o que não afirmamos</h2><ul><li>Sem dado medido; cinética e área não validadas; fator de área e expoente de afinidade são faixas assumidas.</li><li>Traços e contaminantes da rocha: <b>desconhecidos</b>, não modelados. Contato aberto com o ar: risco microbiológico não tratado.</li><li>Não certifica potabilidade, segurança sanitária, ineditismo nem viabilidade comercial.</li></ul><p class="note">Pendências: janela-alvo (PO) · escopo de rocha (carbonatos e máficas) · autorização da autora da tese · conferência visual das tabelas de chuva · parecer do ADVOCLAUDIO sobre limites regulatórios.</p>')
+
+CSS = """*{box-sizing:border-box}body{margin:0;background:#0b1117;color:#e6edf3;font:22px/1.5 'Segoe UI',system-ui,sans-serif;overflow:hidden}
+section{position:absolute;inset:0;padding:5vh 7vw;display:none;flex-direction:column;justify-content:center}section.on{display:flex}
+h1{font-size:48px;line-height:1.15;margin:.3em 0}h2{font-size:34px;margin:0 0 .6em;color:#5eead4}.k{color:#8da2b5;font-size:18px;letter-spacing:.08em;text-transform:uppercase}.sub{color:#cbd5e1;max-width:40ch}
+ul{margin:0;padding-left:1.1em;max-width:60em}li{margin:.5em 0}.note{color:#9fb3c8;font-size:18px;margin-top:1em;max-width:62em}
+img{border-radius:8px;background:#fff;align-self:flex-start;max-height:62vh;object-fit:contain}
+table{border-collapse:collapse;font-size:20px;margin:.4em 0}th,td{border:1px solid #2a3b4d;padding:.4em .8em;text-align:left}th{background:#14212d;color:#8da2b5}.sm{font-size:17px}.bad{color:#fb7185;font-weight:700}
+.nav{position:fixed;bottom:12px;right:20px;color:#6b7f93;font-size:14px}"""
+JS = """const s=[...document.querySelectorAll('section')];let i=0;function show(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,k)=>e.classList.toggle('on',k===i));document.getElementById('n').textContent=(i+1)+' / '+s.length;location.hash=i+1}
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);if(e.key==='Home')show(0);if(e.key==='End')show(s.length-1)});
+document.addEventListener('click',e=>show(e.clientX>innerWidth/2?i+1:i-1));show((parseInt(location.hash.slice(1))||1)-1);"""
+html = f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoWater: estudo e justificativa do protótipo</title><style>{CSS}</style></head><body>{"".join(S)}<div class="nav" id="n"></div><script>{JS}</script></body></html>'
+(D / "apresentacao.html").write_text(html, encoding="utf-8")
+print(len(S), "slides,", round(len(html) / 1e6, 2), "MB")

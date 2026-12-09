@@ -3,26 +3,110 @@
   "note": "Constantes de referencia de livro-texto; NAO sao caracterizacao de lote real. Pureza, area especifica real (BET) e contaminantes: null ate haver laudo.",
   "materials": [
     {
-      "id": "calcite", "name": "Calcita", "formula": "CaCO3", "phreeqc_phase": "Calcite",
-      "molar_mass_g_mol": 100.087, "density_g_cm3": 2.71,
-      "reactive_default": true, "kinetics_model": "plummer_wigley_parkhurst_1978",
-      "purity": null, "specific_surface_bet_m2_g": null, "contaminants": null, "lot": null,
+      "id": "calcite",
+      "name": "Calcita",
+      "formula": "CaCO3",
+      "phreeqc_phase": "Calcite",
+      "molar_mass_g_mol": 100.087,
+      "density_g_cm3": 2.71,
+      "reactive_default": true,
+      "kinetics_model": "plummer_wigley_parkhurst_1978",
+      "purity": null,
+      "specific_surface_bet_m2_g": null,
+      "contaminants": null,
+      "lot": null,
       "validation_status": "unvalidated_no_lab_data",
-      "source": "Deer, Howie & Zussman (2013) An Introduction to the Rock-Forming Minerals, 3rd ed. (densidade); massa molar a partir de massas atomicas IUPAC"
+      "source": "Deer, Howie & Zussman (2013) An Introduction to the Rock-Forming Minerals, 3rd ed. (densidade); massa molar a partir de massas atomicas IUPAC",
+      "kinetics_pk": {
+        "source": "Palandri & Kharaka (2004) USGS OFR 2004-1068, Tabela 33 p.42 (regressao de Plummer et al. 1978, Talman et al. 1990)",
+        "variants": {
+          "default": {
+            "acid": {
+              "log_k": -0.3,
+              "E_kj_mol": 14.4,
+              "n": 1.0
+            },
+            "neutral": {
+              "log_k": -5.81,
+              "E_kj_mol": 23.5
+            },
+            "carbonate": {
+              "log_k": -3.48,
+              "E_kj_mol": 35.4,
+              "n": 1.0
+            }
+          }
+        },
+        "precipitation_allowed": true
+      }
     },
     {
-      "id": "dolomite", "name": "Dolomita", "formula": "CaMg(CO3)2", "phreeqc_phase": "Dolomite",
-      "molar_mass_g_mol": 184.401, "density_g_cm3": 2.85,
-      "reactive_default": true, "kinetics_model": null,
-      "purity": null, "specific_surface_bet_m2_g": null, "contaminants": null, "lot": null,
+      "id": "dolomite",
+      "name": "Dolomita",
+      "formula": "CaMg(CO3)2",
+      "phreeqc_phase": "Dolomite",
+      "molar_mass_g_mol": 184.401,
+      "density_g_cm3": 2.85,
+      "reactive_default": true,
+      "kinetics_model": "palandri_kharaka_2004",
+      "purity": null,
+      "specific_surface_bet_m2_g": null,
+      "contaminants": null,
+      "lot": null,
       "validation_status": "unvalidated_no_lab_data",
-      "source": "Deer, Howie & Zussman (2013) (densidade); massa molar a partir de massas atomicas IUPAC. Cinetica de dissolucao nao implementada nesta versao."
+      "source": "Deer, Howie & Zussman (2013) (densidade); massa molar a partir de massas atomicas IUPAC. Cinetica de dissolucao nao implementada nesta versao.",
+      "kinetics_pk": {
+        "source": "Palandri & Kharaka (2004) USGS OFR 2004-1068, Tabela 33 p.42 (regressao de Busenberg & Plummer 1982); termo (1-Omega) assumido p=q=1 (padrao da fonte); parametros regredidos longe do equilibrio",
+        "variants": {
+          "sedimentary": {
+            "acid": {
+              "log_k": -3.19,
+              "E_kj_mol": 36.1,
+              "n": 0.5
+            },
+            "neutral": {
+              "log_k": -7.53,
+              "E_kj_mol": 52.2
+            },
+            "carbonate": {
+              "log_k": -5.11,
+              "E_kj_mol": 34.8,
+              "n": 0.5
+            }
+          },
+          "ordered": {
+            "acid": {
+              "log_k": -3.76,
+              "E_kj_mol": 56.7,
+              "n": 0.5
+            },
+            "neutral": {
+              "log_k": -8.6,
+              "E_kj_mol": 95.3
+            },
+            "carbonate": {
+              "log_k": -5.37,
+              "E_kj_mol": 45.7,
+              "n": 0.5
+            }
+          }
+        },
+        "precipitation_allowed": false
+      }
     },
     {
-      "id": "quartz", "name": "Quartzo", "formula": "SiO2", "phreeqc_phase": "Quartz",
-      "molar_mass_g_mol": 60.084, "density_g_cm3": 2.65,
-      "reactive_default": false, "kinetics_model": null,
-      "purity": null, "specific_surface_bet_m2_g": null, "contaminants": null, "lot": null,
+      "id": "quartz",
+      "name": "Quartzo",
+      "formula": "SiO2",
+      "phreeqc_phase": "Quartz",
+      "molar_mass_g_mol": 60.084,
+      "density_g_cm3": 2.65,
+      "reactive_default": false,
+      "kinetics_model": null,
+      "purity": null,
+      "specific_surface_bet_m2_g": null,
+      "contaminants": null,
+      "lot": null,
       "validation_status": "unvalidated_no_lab_data",
       "source": "Deer, Howie & Zussman (2013) (densidade). reactive_default=false: premissa de inercia cinetica na escala de horas (controle de baixa reatividade, spec secao 08), nao medida aqui."
     }

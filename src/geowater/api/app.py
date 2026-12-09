@@ -75,6 +75,16 @@ def economics(payload: dict):
         raise HTTPException(422, "parametros invalidos")
 
 
+@app.get("/v1/presets")
+def presets():
+    """Cenarios do estudo (examples/recommended/*.json): entradas + metadados do que cada um demonstra."""
+    out = []
+    d = repo_root() / "examples" / "recommended"
+    for f in sorted(d.glob("*.json")) if d.is_dir() else []:
+        out.append(json.loads(f.read_text(encoding="utf-8")))
+    return {"presets": out}
+
+
 @app.get("/")
 def index():
     return FileResponse(STATIC / "index.html")

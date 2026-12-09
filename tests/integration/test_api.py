@@ -38,3 +38,12 @@ def test_index_served():
 
 def test_unknown_simulation_404():
     assert client.get("/v1/simulations/zzzz").status_code == 404
+
+
+def test_presets_valid_and_labelled_simulated():
+    from geowater.domain import parse_request
+    ps = client.get("/v1/presets").json()["presets"]
+    assert len(ps) >= 5
+    for p in ps:
+        parse_request(p["request"])
+        assert "SIMULADO" in p["_meta"]["status"]

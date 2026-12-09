@@ -99,7 +99,12 @@ class Bed(Strict):
 class KineticsOptions(Strict):
     enabled: bool = False
     grain_diameter_mm: float | None = Field(default=None, gt=0)
-    roughness: float = Field(default=1.0, ge=1.0)
+    roughness: float = Field(default=1.0, ge=0.01, le=1000.0,
+        description="Fator multiplicador da area geometrica: area real (BET)/geometrica x eficiencia de contato. >1 se a area real for maior; <1 se canais preferenciais/incrustacao reduzirem o contato. Premissa a calibrar.")
+    calcite_model: Literal["pwp", "pk"] = "pwp"
+    affinity_exponent: float = Field(default=1.0, ge=1.0, le=6.0,
+        description="Expoente q do termo (1-Omega)^q nos modelos Palandri-Kharaka. Fonte usa q=1 (padrao); q>1 representa inibicao perto do equilibrio (ex.: q~3.9 para calcita em agua do mar, Subhas et al. 2015). Premissa a calibrar.")
+    dolomite_form: Literal["sedimentary", "ordered"] = "sedimentary"
 
     @model_validator(mode="after")
     def _need_d(self):

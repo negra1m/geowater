@@ -57,7 +57,8 @@ def selected_output(elements: list[str], phases_extra: list[str], eq_phases: lis
 
 
 def pre_equilibrate_block(sol: str, log_pco2: float) -> str:
-    return (f"USE solution {sol}\nEQUILIBRIUM_PHASES 1\n CO2(g) {_num(log_pco2)} 10\n"
+    # numero 9999 (> maximo de celulas): o conjunto de fases do pre-equilibrio nao pode ser herdado por celulas
+    return (f"USE solution {sol}\nEQUILIBRIUM_PHASES 9999\n CO2(g) {_num(log_pco2)} 10\n"
             f"SAVE solution {sol}\nEND")
 
 
@@ -109,6 +110,42 @@ Calcite
 """
 
 
+def pk_rate_block(name: str, phase: str, params: dict, precipitation: bool, q: float = 1.0) -> str:
+    """Lei de taxa de 3 mecanismos (Palandri & Kharaka 2004, Eq. 6-7): acido (a_H+^n), neutro e carbonato (PCO2^n),
+    com Arrhenius em relacao a 25 C e fator (1 - Omega). PARM(1) = area superficial (m2) por kg de agua."""
+    ac, ne, ca = params["acid"], params["neutral"], params["carbonate"]
+    ex = lambda E: f"exp(-{_num(E)} / rgas * (1 / tkel - 1 / 298.15))"
+    guard = "" if precipitation else " 25 if (sicc >= 0) then goto 200\n"
+    return f"""RATES
+{name}
+ -start
+ 10 sicc = SI("{phase}")
+ 20 m0_ = M0
+ 30 if (M <= 0 and sicc < 0) then goto 200
+ 40 tkel = TC + 273.15
+ 45 rgas = 8.314e-3
+{guard} 50 pco2 = 10^SI("CO2(g)")
+ 60 rate = {_num(10 ** ac['log_k'])} * {ex(ac['E_kj_mol'])} * ACT("H+")^{_num(ac['n'])}
+ 62 rate = rate + {_num(10 ** ne['log_k'])} * {ex(ne['E_kj_mol'])}
+ 64 rate = rate + {_num(10 ** ca['log_k'])} * {ex(ca['E_kj_mol'])} * pco2^{_num(ca['n'])}
+ 70 t = 1
+ 80 if (m0_ > 0) then t = M / m0_
+ 90 if (t <= 0) then t = 1
+ 98 fq = 1 - 10^sicc
+ 99 if (fq < 0) then fq = -((-fq)^{_num(q)}) else fq = fq^{_num(q)}
+ 100 rate = rate * PARM(1) * t^0.67 * fq
+ 110 moles = rate * TIME
+ 120 if (moles > M) then moles = M
+ 130 if (moles >= 0) then goto 200
+ 140 tmp = TOT("Ca")
+ 150 mc = TOT("C(4)")
+ 160 if (mc < tmp) then tmp = mc
+ 170 if (-moles > tmp) then moles = -tmp
+ 200 SAVE moles
+ -end
+"""
+
+
 def column_geometry(req) -> dict:
     """Moles de solido por kg de agua de poro em cada celula e tempo por 'shift'."""
     bed = req.bed
@@ -137,25 +174,38 @@ def column_deck(req, conversions: list) -> tuple[str, dict]:
     g = column_geometry(req)
     w = req.water
     N = req.cells
-    eq_names, kin_names, eq_lines, kin_blocks = [], [], [], []
+    eq_names, kin_names, eq_lines, kin_blocks, rate_blocks = [], [], [], [], {}
     for mid, s in g["solids"].items():
         m = s["material"]
         if not m["reactive_default"]:
             continue
         phase = m["phreeqc_phase"]
         if req.kinetics.enabled:
-            if m["kinetics_model"] != "plummer_wigley_parkhurst_1978":
+            model = m["kinetics_model"]
+            if model is None:
                 raise ValueError(f"cinetica nao implementada para o material '{mid}'; "
                                  "use modo de equilibrio ou remova o material reativo")
+            if mid == "calcite" and req.kinetics.calcite_model == "pk":
+                model = "palandri_kharaka_2004"
             d_cm = req.kinetics.grain_diameter_mm / 10.0
             ssa_cm2_g = 6.0 / (m["density_g_cm3"] * d_cm) * req.kinetics.roughness
-            area = ssa_cm2_g * s["mass_g_per_cell_per_kgw"]
-            kin_names.append(phase)
-            kin_blocks.append(f"KINETICS 1-{N}\n{phase}\n -formula CaCO3 1\n -m {_num(s['mol_per_cell_per_kgw'])}\n"
-                              f" -m0 {_num(s['mol_per_cell_per_kgw'])}\n -parms {_num(area)}\n -tol 1e-10\n -steps {_num(g['dt_s'])} in 5\n"
-                              " -step_divide 1e-6\n -runge_kutta 3")
-            s["area_cm2_per_kgw"] = area
+            area_cm2 = ssa_cm2_g * s["mass_g_per_cell_per_kgw"]
+            formula = {"calcite": "CaCO3 1", "dolomite": "CaMg(CO3)2 1"}[mid]
+            if model == "plummer_wigley_parkhurst_1978":
+                rate_name, parm = "Calcite", area_cm2
+                rate_blocks.setdefault("Calcite", PWP_RATE)
+            else:
+                variant = req.kinetics.dolomite_form if mid == "dolomite" else "default"
+                rate_name = f"{phase}_PK{int(round(req.kinetics.affinity_exponent * 100))}"
+                parm = area_cm2 / 1e4  # m2
+                rate_blocks.setdefault(rate_name, pk_rate_block(rate_name, phase, m["kinetics_pk"]["variants"][variant],
+                                                                m["kinetics_pk"]["precipitation_allowed"], req.kinetics.affinity_exponent))
+            kin_names.append(rate_name)
+            kin_blocks.append(f"{rate_name}\n -formula {formula}\n -m {_num(s['mol_per_cell_per_kgw'])}\n"
+                              f" -m0 {_num(s['mol_per_cell_per_kgw'])}\n -parms {_num(parm)}")
+            s["area_cm2_per_kgw"] = area_cm2
             s["ssa_cm2_g"] = ssa_cm2_g
+            s["kinetic_model"] = model
         else:
             eq_names.append(phase)
             eq_lines.append(f" {phase} 0 {_num(s['mol_per_cell_per_kgw'])}")
@@ -172,8 +222,9 @@ def column_deck(req, conversions: list) -> tuple[str, dict]:
     if eq_lines:
         body.append(f"EQUILIBRIUM_PHASES 1-{N}\n" + "\n".join(eq_lines))
     if kin_blocks:
-        body.append(PWP_RATE)
-        body.extend(kin_blocks)
+        body.extend(rate_blocks.values())
+        body.append(f"KINETICS 1-{N}\n" + "\n".join(kin_blocks) +
+                    f"\n -tol 1e-8\n -bad_step_max 100000\n -steps {_num(g['dt_s'])} in 1\n -runge_kutta 3")
     body.append(f"TRANSPORT\n -cells {N}\n -lengths {_num(1.0 / N)}\n -shifts {g['shifts']}\n"
                 f" -time_step {_num(g['dt_s'])}\n -flow_direction forward\n -boundary_conditions flux flux\n"
                 f" -diffusion_coefficient 0\n -dispersivities {_num(0.0)}\n -punch_cells 1-{N}\n -punch_frequency 1\n"
