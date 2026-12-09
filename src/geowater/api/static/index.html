@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoWater Studio</title><link rel="stylesheet" href="/static/studio.css"></head>
+<body>
+<header><h1>GeoWater Studio</h1><span class="tag">pesquisa · nenhum resultado aqui indica potabilidade</span></header>
+<main>
+<section class="panel" id="form">
+  <h2>Nova simulação (coluna)</h2>
+  <h3>Camadas (fração do volume de sólidos)</h3>
+  <div id="layers"></div>
+  <p class="sum" id="sum"></p>
+  <h3>Leito e hidráulica</h3>
+  <div class="grid">
+    <label>Volume do leito (L)<input id="bed" type="number" value="20" min="0.1" step="any"></label>
+    <label>Porosidade<input id="por" type="number" value="0.4" min="0.01" max="0.99" step="0.01"></label>
+    <label>Vazão (L/h)<input id="flow" type="number" value="2" min="0.01" step="any"></label>
+    <label>Duração simulada (h)<input id="hours" type="number" value="24" min="0.1" step="any"></label>
+    <label>Temperatura (°C)<input id="temp" type="number" value="25" step="any"></label>
+    <label>Células<input id="cells" type="number" value="10" min="2" max="100"></label>
+  </div>
+  <p class="hyd" id="hyd"></p>
+  <h3>Água de entrada</h3>
+  <div class="grid">
+    <label>pH inicial<input id="ph" type="number" value="5.6" step="0.1"></label>
+    <label>Ca (mg/L)<input id="ca" type="number" value="1" step="any" min="0"></label>
+    <label>Mg (mg/L)<input id="mg" type="number" value="0.3" step="any" min="0"></label>
+    <label>Pré-equilíbrio com CO₂ (log pCO₂, atm)<input id="ipco2" type="number" value="-3.4" step="0.1"></label>
+  </div>
+  <h3>CO₂ e cinética</h3>
+  <div class="grid">
+    <label>CO₂ na reação<select id="co2"><option value="closed">fechado</option><option value="open">aberto (pCO₂ fixa)</option></select></label>
+    <label>log pCO₂ (se aberto)<input id="pco2" type="number" value="-3.4" step="0.1"></label>
+    <label>Modelo<select id="kin"><option value="eq">equilíbrio (limite superior)</option><option value="kin">cinética calcita (PWP)</option></select></label>
+    <label>Diâmetro do grão (mm, cinética)<input id="grain" type="number" value="2" step="any" min="0.01"></label>
+  </div>
+  <button id="run">Simular</button>
+  <p class="msg" id="msg"></p>
+</section>
+<section class="panel" id="out" hidden>
+  <h2>Resultados <span class="tag sim">SIMULADO · sem dado medido</span></h2>
+  <div id="kpis"></div>
+  <div class="charts" id="charts"></div>
+  <h3>Avisos do motor</h3><ul id="warn"></ul>
+  <h3>Proveniência</h3><pre id="prov"></pre>
+  <div class="actions"><button id="dlj">Exportar JSON</button><button id="dlc">Exportar CSV</button></div>
+</section>
+</main>
+<script src="/static/studio.js"></script>
+</body></html>

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geowater"
+version = "0.1.0"
+description = "GeoWater: simulador de mineralização biomimética de águas pluviais (motor geoquímico PHREEQC)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "UNLICENSED" }
+dependencies = [
+  "phreeqpython==1.6.2",
+  "pydantic>=2.6,<3",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "scipy>=1.11",
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+geowater = "geowater.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+geowater = ["api/static/*", "data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/scientific", "tests/integration"]
+markers = ["scientific: teste de referência independente"]

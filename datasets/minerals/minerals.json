@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "note": "Constantes de referencia de livro-texto; NAO sao caracterizacao de lote real. Pureza, area especifica real (BET) e contaminantes: null ate haver laudo.",
+  "materials": [
+    {
+      "id": "calcite", "name": "Calcita", "formula": "CaCO3", "phreeqc_phase": "Calcite",
+      "molar_mass_g_mol": 100.087, "density_g_cm3": 2.71,
+      "reactive_default": true, "kinetics_model": "plummer_wigley_parkhurst_1978",
+      "purity": null, "specific_surface_bet_m2_g": null, "contaminants": null, "lot": null,
+      "validation_status": "unvalidated_no_lab_data",
+      "source": "Deer, Howie & Zussman (2013) An Introduction to the Rock-Forming Minerals, 3rd ed. (densidade); massa molar a partir de massas atomicas IUPAC"
+    },
+    {
+      "id": "dolomite", "name": "Dolomita", "formula": "CaMg(CO3)2", "phreeqc_phase": "Dolomite",
+      "molar_mass_g_mol": 184.401, "density_g_cm3": 2.85,
+      "reactive_default": true, "kinetics_model": null,
+      "purity": null, "specific_surface_bet_m2_g": null, "contaminants": null, "lot": null,
+      "validation_status": "unvalidated_no_lab_data",
+      "source": "Deer, Howie & Zussman (2013) (densidade); massa molar a partir de massas atomicas IUPAC. Cinetica de dissolucao nao implementada nesta versao."
+    },
+    {
+      "id": "quartz", "name": "Quartzo", "formula": "SiO2", "phreeqc_phase": "Quartz",
+      "molar_mass_g_mol": 60.084, "density_g_cm3": 2.65,
+      "reactive_default": false, "kinetics_model": null,
+      "purity": null, "specific_surface_bet_m2_g": null, "contaminants": null, "lot": null,
+      "validation_status": "unvalidated_no_lab_data",
+      "source": "Deer, Howie & Zussman (2013) (densidade). reactive_default=false: premissa de inercia cinetica na escala de horas (controle de baixa reatividade, spec secao 08), nao medida aqui."
+    }
+  ]
+}
