@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "GeoWater: simulador de mineralização biomimética de águas pluviais (motor geoquímico PHREEQC)"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "UNLICENSED" }
+license = { text = "Apache-2.0" }
 dependencies = [
   "phreeqpython==1.6.2",
   "pydantic>=2.6,<3",

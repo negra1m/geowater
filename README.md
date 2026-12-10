@@ -54,3 +54,6 @@ Resultados, análise e hipóteses para justificar um protótipo (tudo simulado, 
 Principais achados: o CO₂ é o fator limitante; a configuração da spec (chuva atmosférica) reprova na janela exploratória; CO₂ de solo (10^-2,25 a 10^-1,5 atm) leva a 66 a 70% de aprovação sob incerteza ampla; o ganho precipita ao ar (armazenamento selado é requisito). A janela-alvo (Ca 20–60, Mg 5–20 mg/L, pH 6,5–8,5, dureza ≤ 300 mg/L) é proposta do estudo e depende de decisão do PO.
 
 `study/results/e8_pareto_raw_v1_rough1-10.json` é uma busca anterior com incerteza de área mais estreita (fator 1 a 10), mantida como registro; a análise usa `e8_pareto_raw.json` (fator 0,05 a 10).
+
+## Licença
+Código: Apache-2.0 (ver `LICENSE`). Texto do paper e figuras em `docs/`: CC BY 4.0, atribuição a Vinícius Perfetti Negrão. Dados derivados da tese de Rodrigues (2023) não fazem parte do repositório e não são cobertos por estas licenças.

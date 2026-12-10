@@ -9,5 +9,4 @@ authors:
   - family-names: "Negrão"
     given-names: "Vinícius Perfetti"
     affiliation: "Few Company"
-# LICENCA: pendente de decisao do PO. Preencher antes do deposito no Zenodo.
-# license: <a definir>
+license: Apache-2.0

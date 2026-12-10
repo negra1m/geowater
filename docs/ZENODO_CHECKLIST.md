@@ -4,7 +4,7 @@ Depósito é publicação pública e o registro (DOI) é permanente. Só o PO fa
 
 Decisões do PO antes de enviar
 - [x] Autoria definida: Vinícius Perfetti Negrão, Few Company (CITATION.cff).
-- [ ] Licença do software (pyproject.toml está `UNLICENSED`; sem licença o Zenodo ainda aceita, mas ninguém pode reutilizar) e licença do texto (sugestão: CC BY 4.0).
+- [x] Licença aplicada (2026-12-10): código Apache-2.0 (`LICENSE`), texto e figuras CC BY 4.0. Escolhida pelo agente por delegação do PO; no Zenodo, marcar CC BY 4.0 no preprint e Apache-2.0 no software.
 - [ ] Janela-alvo mantida como "proposta exploratória" (já assim declarada no texto).
 - [ ] Autorização da autora da tese: o paper NÃO redistribui dados da tese (verificado: nenhum arquivo rastreado deriva dela; só a citação). Pode publicar sem a autorização, desde que isso continue valendo.
 - [ ] ADVOCLAUDIO: limite de dureza e pH da Portaria 888/2021 e a nomenclatura da RDC 717/2022 (hoje marcados "a confirmar").
