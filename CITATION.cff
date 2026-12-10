@@ -7,7 +7,7 @@ repository-code: "https://github.com/negra1m/geowater"
 type: software
 authors:
   - family-names: "Negrão"
-    given-names: "Vinicius"
+    given-names: "Vinícius Perfetti"
     affiliation: "Few Company"
-# AUTORIA E LICENCA: pendentes de decisao do PO. Preencher antes do deposito no Zenodo.
+# LICENCA: pendente de decisao do PO. Preencher antes do deposito no Zenodo.
 # license: <a definir>

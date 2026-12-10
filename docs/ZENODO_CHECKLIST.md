@@ -3,7 +3,7 @@
 Depósito é publicação pública e o registro (DOI) é permanente. Só o PO faz.
 
 Decisões do PO antes de enviar
-- [ ] Autoria e afiliação (CITATION.cff e metadados do Zenodo hoje têm "Vinicius Negrão, Few Company" como placeholder).
+- [x] Autoria definida: Vinícius Perfetti Negrão, Few Company (CITATION.cff).
 - [ ] Licença do software (pyproject.toml está `UNLICENSED`; sem licença o Zenodo ainda aceita, mas ninguém pode reutilizar) e licença do texto (sugestão: CC BY 4.0).
 - [ ] Janela-alvo mantida como "proposta exploratória" (já assim declarada no texto).
 - [ ] Autorização da autora da tese: o paper NÃO redistribui dados da tese (verificado: nenhum arquivo rastreado deriva dela; só a citação). Pode publicar sem a autorização, desde que isso continue valendo.
