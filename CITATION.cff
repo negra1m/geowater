@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Se usar este software ou o estudo associado, cite-o como abaixo."
+title: "GeoWater: simulador de mineralização de águas pluviais e estudo computacional"
+version: "0.3.0"
+date-released: "2026-12-10"
+repository-code: "https://github.com/negra1m/geowater"
+type: software
+authors:
+  - family-names: "Negrão"
+    given-names: "Vinicius"
+    affiliation: "Few Company"
+# AUTORIA E LICENCA: pendentes de decisao do PO. Preencher antes do deposito no Zenodo.
+# license: <a definir>
