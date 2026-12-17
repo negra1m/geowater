@@ -1,0 +1,7 @@
+{
+  "P1_fechado_CO2carregado_rapido": {"co2": "closed", "reactive": 0.85, "calcite_share": 0.25, "d_mm": 0.8, "res_h": 0.7, "charge": -1.5},
+  "P2_aberto_CO2solo": {"co2": "open", "reactive": 0.65, "calcite_share": 0.35, "d_mm": 1.5, "res_h": 3.0, "charge": -2.25},
+  "P3_fechado_CO2carregado_calcita": {"co2": "closed", "reactive": 0.55, "calcite_share": 0.75, "d_mm": 0.5, "res_h": 2.5, "charge": -1.5},
+  "R1_spec_chuva_atmosferica_fechado": {"co2": "closed", "reactive": 0.6, "calcite_share": 0.5833, "d_mm": 2.0, "res_h": 4.0, "charge": -3.4},
+  "R2_spec_aberto_atmosfera": {"co2": "open", "reactive": 0.6, "calcite_share": 0.5833, "d_mm": 2.0, "res_h": 4.0, "charge": -3.4}
+}

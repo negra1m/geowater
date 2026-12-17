@@ -1,0 +1,97 @@
+{
+ "_meta": {
+  "title": "R2 · referência da spec: leito aberto à atmosfera",
+  "note": "Estável ao ar, mas Ca ~15 mg/L e Mg ~7 mg/L: passa só em ~6% das amostras. Teto de calcita+dolomita em CO₂ atmosférico. · aprovação na janela exploratória (Monte Carlo, n=120): 6%",
+  "uq": {
+   "pass_rate": 0.058333333333333334,
+   "Ca_p5_p50_p95": [
+    13.11,
+    16.55,
+    24.15
+   ],
+   "Mg_p5_p50_p95": [
+    2.15,
+    6.82,
+    11.74
+   ],
+   "pH_p5_p50_p95": [
+    8.15,
+    8.3,
+    8.44
+   ]
+  },
+  "stability_air": {
+   "nominal": {
+    "Ca": 14.995787954475484,
+    "Mg": 6.680515175837224,
+    "pH": 8.29502794007306,
+    "alk": 64.83320469098575
+   },
+   "after_air": {
+    "Ca": 14.995741775964738,
+    "Mg": 6.680515175708668,
+    "pH": 8.295027223154316,
+    "alk": 64.83308936977333
+   },
+   "precip_caco3_mg_l": 0.0001156629129494565
+  },
+  "window": {
+   "Ca": [
+    20.0,
+    60.0
+   ],
+   "Mg": [
+    5.0,
+    20.0
+   ],
+   "pH": [
+    6.5,
+    8.5
+   ],
+   "hardness_max": 300.0
+  },
+  "status": "SIMULADO; janela é proposta exploratória do estudo, não regulatória; sem validação experimental"
+ },
+ "request": {
+  "mode": "column",
+  "water": {
+   "pH": 5.6,
+   "temperature_c": 25.0,
+   "elements_mg_l": {},
+   "initial_log_pco2": -3.4,
+   "origin": "agua idealizada em equilibrio com CO2(g); sem ions (controle)"
+  },
+  "bed": {
+   "volume_l": 10.0,
+   "porosity": 0.4,
+   "layers": [
+    {
+     "material": "calcite",
+     "fraction": 0.34998
+    },
+    {
+     "material": "dolomite",
+     "fraction": 0.25002
+    },
+    {
+     "material": "quartz",
+     "fraction": 0.4
+    }
+   ]
+  },
+  "flow_l_h": 1.0,
+  "hours": 14.0,
+  "cells": 6,
+  "co2": {
+   "mode": "open",
+   "log_pco2": -3.4
+  },
+  "kinetics": {
+   "enabled": true,
+   "grain_diameter_mm": 2.0,
+   "roughness": 1.0,
+   "calcite_model": "pwp",
+   "dolomite_form": "sedimentary"
+  }
+ }
+}

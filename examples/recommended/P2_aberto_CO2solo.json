@@ -1,0 +1,97 @@
+{
+ "_meta": {
+  "title": "P2 · CO₂ fixo em 10^-2,25 atm (análogo de solo), 3 h",
+  "note": "Mais próximo do mecanismo natural (CO₂ de solo). Ca 38-40 mg/L, Mg 17 mg/L. Exposto ao ar, precipita ~73 mg/L como CaCO₃. · aprovação na janela exploratória (Monte Carlo, n=120): 66%",
+  "uq": {
+   "pass_rate": 0.6583333333333333,
+   "Ca_p5_p50_p95": [
+    32.01,
+    40.15,
+    55.3
+   ],
+   "Mg_p5_p50_p95": [
+    11.19,
+    17.74,
+    30.06
+   ],
+   "pH_p5_p50_p95": [
+    7.4,
+    7.55,
+    7.7
+   ]
+  },
+  "stability_air": {
+   "nominal": {
+    "Ca": 37.700088121390685,
+    "Mg": 16.79572768653676,
+    "pH": 7.543054783854243,
+    "alk": 163.18582098445512
+   },
+   "after_air": {
+    "Ca": 8.497511823784142,
+    "Mg": 16.795498380594235,
+    "pH": 8.428530079287974,
+    "alk": 90.25785983521327
+   },
+   "precip_caco3_mg_l": 73.14360451630041
+  },
+  "window": {
+   "Ca": [
+    20.0,
+    60.0
+   ],
+   "Mg": [
+    5.0,
+    20.0
+   ],
+   "pH": [
+    6.5,
+    8.5
+   ],
+   "hardness_max": 300.0
+  },
+  "status": "SIMULADO; janela é proposta exploratória do estudo, não regulatória; sem validação experimental"
+ },
+ "request": {
+  "mode": "column",
+  "water": {
+   "pH": 5.6,
+   "temperature_c": 25.0,
+   "elements_mg_l": {},
+   "initial_log_pco2": -2.25,
+   "origin": "agua idealizada em equilibrio com CO2(g); sem ions (controle)"
+  },
+  "bed": {
+   "volume_l": 10.0,
+   "porosity": 0.4,
+   "layers": [
+    {
+     "material": "calcite",
+     "fraction": 0.2275
+    },
+    {
+     "material": "dolomite",
+     "fraction": 0.4225
+    },
+    {
+     "material": "quartz",
+     "fraction": 0.35
+    }
+   ]
+  },
+  "flow_l_h": 1.3333333333333333,
+  "hours": 10.5,
+  "cells": 6,
+  "co2": {
+   "mode": "open",
+   "log_pco2": -2.25
+  },
+  "kinetics": {
+   "enabled": true,
+   "grain_diameter_mm": 1.5,
+   "roughness": 1.0,
+   "calcite_model": "pwp",
+   "dolomite_form": "sedimentary"
+  }
+ }
+}

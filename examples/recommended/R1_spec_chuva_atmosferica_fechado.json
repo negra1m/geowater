@@ -1,0 +1,96 @@
+{
+ "_meta": {
+  "title": "R1 · referência da spec: chuva atmosférica em leito fechado",
+  "note": "REPROVA em 100% das amostras: pH ~10 e Ca ~4 mg/L (falta carbono inorgânico: o sistema é limitado por CO₂). · aprovação na janela exploratória (Monte Carlo, n=120): 0%",
+  "uq": {
+   "pass_rate": 0.0,
+   "Ca_p5_p50_p95": [
+    3.19,
+    3.86,
+    4.83
+   ],
+   "Mg_p5_p50_p95": [
+    0.24,
+    1.6,
+    2.06
+   ],
+   "pH_p5_p50_p95": [
+    9.78,
+    9.98,
+    10.19
+   ]
+  },
+  "stability_air": {
+   "nominal": {
+    "Ca": 3.6324507782666102,
+    "Mg": 1.6270619202386618,
+    "pH": 9.903961227349726,
+    "alk": 15.64606102072675
+   },
+   "after_air": {
+    "Ca": 3.6324943094910394,
+    "Mg": 1.6270635200529389,
+    "pH": 7.70165512176249,
+    "alk": 15.646176195104008
+   },
+   "precip_caco3_mg_l": 0.0
+  },
+  "window": {
+   "Ca": [
+    20.0,
+    60.0
+   ],
+   "Mg": [
+    5.0,
+    20.0
+   ],
+   "pH": [
+    6.5,
+    8.5
+   ],
+   "hardness_max": 300.0
+  },
+  "status": "SIMULADO; janela é proposta exploratória do estudo, não regulatória; sem validação experimental"
+ },
+ "request": {
+  "mode": "column",
+  "water": {
+   "pH": 5.6,
+   "temperature_c": 25.0,
+   "elements_mg_l": {},
+   "initial_log_pco2": -3.4,
+   "origin": "agua idealizada em equilibrio com CO2(g); sem ions (controle)"
+  },
+  "bed": {
+   "volume_l": 10.0,
+   "porosity": 0.4,
+   "layers": [
+    {
+     "material": "calcite",
+     "fraction": 0.34998
+    },
+    {
+     "material": "dolomite",
+     "fraction": 0.25002
+    },
+    {
+     "material": "quartz",
+     "fraction": 0.4
+    }
+   ]
+  },
+  "flow_l_h": 1.0,
+  "hours": 14.0,
+  "cells": 6,
+  "co2": {
+   "mode": "closed"
+  },
+  "kinetics": {
+   "enabled": true,
+   "grain_diameter_mm": 2.0,
+   "roughness": 1.0,
+   "calcite_model": "pwp",
+   "dolomite_form": "sedimentary"
+  }
+ }
+}

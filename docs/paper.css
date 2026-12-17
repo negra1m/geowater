@@ -1,0 +1,15 @@
+@page{size:A4;margin:20mm 18mm 20mm 18mm}
+body{font:10.5pt/1.5 "Georgia","Cambria",serif;color:#111;max-width:178mm;margin:0 auto}
+h1{font:700 19pt/1.2 "Segoe UI",Arial,sans-serif;margin:0 0 4pt}
+h2{font:700 12.5pt "Segoe UI",Arial,sans-serif;margin:16pt 0 4pt;border-bottom:1px solid #999;padding-bottom:2pt;break-after:avoid}
+h3{font:700 10.5pt "Segoe UI",Arial,sans-serif;margin:10pt 0 2pt;break-after:avoid}
+p{margin:4pt 0;text-align:justify}
+.meta{font:9pt "Segoe UI",Arial,sans-serif;color:#444;margin-bottom:8pt}
+.abs{background:#f3f4f6;border-left:3px solid #0f766e;padding:6pt 10pt;margin:8pt 0}
+table{border-collapse:collapse;width:100%;font:9pt "Segoe UI",Arial,sans-serif;margin:6pt 0;break-inside:avoid}
+th,td{border:1px solid #bbb;padding:2.5pt 5pt;text-align:left;vertical-align:top}th{background:#eef2f2}
+figure{margin:8pt 0;break-inside:avoid}figure img{width:100%}figcaption{font:8.5pt "Segoe UI",Arial,sans-serif;color:#333}
+.warn{border:1px solid #b45309;background:#fff7ed;padding:5pt 8pt;font:9pt "Segoe UI",Arial,sans-serif;margin:6pt 0}
+code{font:8.5pt Consolas,monospace;background:#f1f5f9;padding:0 2pt}
+ol,ul{margin:3pt 0 3pt 16pt;padding:0}li{margin:1.5pt 0}
+.ref{font-size:9pt;text-indent:-12pt;margin-left:12pt}
